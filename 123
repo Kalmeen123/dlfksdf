@@ -1,0 +1,330 @@
+# Создай бота через @BotFather и вставь сюда его токен.
+BOT_TOKEN=123456789:replace-with-your-bot-token
+
+# После первой привязки бот пришлёт ID чата. Укажи его здесь для локального запуска.
+# TELEGRAM_CHAT_ID=
+
+# Необязательно: свой секретный код привязки. Если оставить пустым,
+# сервер сгенерирует одноразовый код и покажет его в консоли.
+BOT_SETUP_CODE=
+
+# Необязательно для публикации на своём домене, например https://card.example.com
+# PUBLIC_ORIGIN=
+
+# Большинство хостингов задают PORT сами; локально используется 3000.
+# PORT=3000
+
+.env
+.telegram-owner.json
+node_modules/
+npm-debug.log*
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Для тебя — на одной волне</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{--ink:#46382f;--muted:#998b80;--paper:#fbf9f5;--lime:#b9dce9;--pink:#b9dce9;--line:#e7e0d8}
+    *{box-sizing:border-box}body{margin:0;min-height:100svh;color:var(--ink);font-family:Manrope,Arial,sans-serif;background:var(--paper);overflow-x:hidden}
+    .wrap{width:min(1060px,calc(100% - 40px));margin:auto;min-height:100svh;display:flex;flex-direction:column}.top{padding:27px 0;display:flex;align-items:center;justify-content:space-between;font:10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px}.mark{width:8px;height:8px;background:var(--lime);border-radius:50%}.date{color:var(--muted)}
+    main{flex:1;display:grid;grid-template-columns:1fr .87fr;align-items:center;gap:5vw;padding:35px 0 50px}.eyebrow{font:10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#8e7c6d;margin:0 0 22px}.copy h1{font-size:clamp(38px,6.1vw,76px);line-height:.99;letter-spacing:-.065em;font-weight:600;margin:0 0 23px;max-width:670px}.copy h1 em{font-style:normal;background:var(--lime);padding:0 .09em}.lead{font-size:15px;line-height:1.75;color:#76685e;max-width:430px;margin:0}.note{font:10px 'DM Mono',monospace;color:#8e7c6d;margin-top:30px;letter-spacing:.04em}
+    .stage{position:relative;min-height:485px;display:grid;place-items:center}.orb{position:absolute;width:min(34vw,370px);aspect-ratio:1;border:1px solid #e8dfd6;border-radius:50%;background:transparent;animation:float 9s ease-in-out infinite}.orb:after{content:"";position:absolute;inset:12%;border:1px solid #e3edf0;border-radius:50%;transform:rotate(-23deg) scale(1.48,.76)}.spark{position:absolute;color:#9a8170;font:18px 'DM Mono',monospace}.s1{top:12%;right:14%}.s2{bottom:15%;left:10%;color:#79adc1}
+    .card{position:relative;width:min(390px,100%);min-height:500px;padding:30px 30px 25px;background:#fff;border:1px solid #e3ddd6;border-radius:0;box-shadow:8px 8px 0 #f1ede7;transform:none;transition:transform .3s,opacity .3s}.card:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--lime)}.card-head{display:flex;justify-content:space-between;align-items:center;font:10px 'DM Mono',monospace;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}.stamp{color:#796758;border:1px solid #e3ddd6;padding:6px 8px;transform:none}.question{font-size:clamp(22px,3vw,30px);line-height:1.2;letter-spacing:-.045em;margin:25px 0 18px;font-weight:600}.lines{white-space:pre-line;font-size:13px;line-height:1.7;color:#6b5b50;min-height:150px;border-left:2px solid var(--lime);padding-left:15px}.lines.chorus{color:#54463d}.answer-label{display:block;margin:17px 0 7px;font:10px 'DM Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:#8e7c6d}.answer{display:block;width:100%;min-height:67px;resize:vertical;border:1px solid #e3ddd6;border-radius:0;background:#fff;padding:10px 11px;color:var(--ink);font:13px/1.5 Manrope,Arial,sans-serif;outline:none}.answer::placeholder{color:#b4aaa1}.answer:focus{border-color:#79adc1;box-shadow:3px 3px 0 var(--lime)}.send-status{min-height:16px;margin:6px 0 0;color:#658b9b;font:10px 'DM Mono',monospace}.card.joke .answer-label,.card.joke .answer{display:none}.card.joke .question{font-size:clamp(24px,3.3vw,34px);color:#765f4f}.card.joke .lines{min-height:220px;display:flex;align-items:center;font-size:16px;line-height:1.8;border-left-color:#9fcbdc}.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:17px;padding-top:14px;border-top:1px solid var(--line);font:10px 'DM Mono',monospace;color:var(--muted)}.controls{display:flex;gap:8px}.btn{border:1px solid #ded8d0;background:#fff;color:var(--ink);font:11px 'DM Mono',monospace;letter-spacing:.04em;padding:11px 13px;cursor:pointer;transition:background .2s,color .2s,border .2s}.btn:hover,.btn:focus-visible{outline:none;border-color:#756154}.btn.primary{background:var(--lime);border-color:var(--lime);color:#3f352c;font-weight:500}.btn.primary:hover,.btn.primary:focus-visible{background:#c9e6ef}.btn:disabled{opacity:.65;cursor:wait}.progress{height:3px;background:#f0ece7;position:absolute;left:0;right:0;bottom:0}.progress span{display:block;width:0;height:100%;background:#8c7564;transition:width .5s ease}.hidden{display:none!important}.card.swap{opacity:0;transform:translateY(6px)}.bottom{padding:15px 0 24px;display:flex;justify-content:space-between;gap:16px;font:9px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#93877d;border-top:1px solid var(--line)}.bottom span:last-child{text-align:right}
+    @keyframes float{50%{transform:translateY(-8px)}}@media(max-width:760px){.wrap{width:min(560px,calc(100% - 30px))}.top{padding:20px 0}main{grid-template-columns:1fr;gap:0;padding:35px 0 22px}.copy{position:relative;z-index:2}.copy h1{font-size:clamp(42px,12vw,70px)}.lead{font-size:14px}.note{margin-top:17px}.stage{min-height:475px;margin-top:6px}.orb{width:min(68vw,330px)}.card{width:min(410px,94%);min-height:425px}.bottom{font-size:9px}.s1{right:7%}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top"><div class="brand"><i class="mark"></i> маленькая открытка</div><div class="date">side A / для тебя</div></header>
+    <main>
+      <section class="copy" aria-label="Вступление">
+        <p class="eyebrow">[ поймай волну ]</p>
+        <h1>Вечер, который<br>звучит <em>как ты.</em></h1>
+        <p class="lead">Немного музыки и вопросов о том, что осталось в памяти. Отвечай только на то, чем хочется поделиться — любой вопрос можно пропустить. В конце ответы отправятся мне в Telegram.</p>
+        <p class="note">воспоминания на одной волне ↓</p>
+      </section>
+      <section class="stage" aria-label="Интерактивная открытка">
+        <div class="orb" aria-hidden="true"></div><span class="spark s1">✳</span><span class="spark s2">⁕</span>
+        <article class="card" id="card" aria-live="polite">
+          <div class="card-head"><span id="label">трек 01 · сторона а</span><span class="stamp">для тебя</span></div>
+          <h2 class="question" id="question">Что ты вспоминаешь обо мне в первую очередь?</h2>
+          <div class="lines" id="lines">Можно начать с любого момента — большого или совсем обычного.</div>
+          <label class="answer-label" for="answer">твой ответ</label>
+          <textarea class="answer" id="answer" placeholder="Напиши здесь…" rows="2"></textarea>
+          <p class="send-status" id="send-status" aria-live="polite"></p>
+          <div class="card-foot"><span id="counter">01 / 09</span><div class="controls"><button class="btn" id="back" type="button" aria-label="Назад">←</button><button class="btn primary" id="next" type="button">Открыть →</button></div></div>
+          <div class="progress"><span id="bar"></span></div>
+        </article>
+      </section>
+    </main>
+    <footer class="bottom"><span>soundtrack: капсайз — «семнадцатилетняя»</span><span>сделано в одном экземпляре ✳</span></footer>
+  </div>
+  <script>
+    const slides = [
+      {q:'Что ты вспоминаешь обо мне в первую очередь?', text:'Можно начать с любого момента — большого или совсем обычного.', prompt:'Дальше →'},
+      {q:'ОФИЦИАЛЬНОЕ СООБЩЕНИЕ', text:'Твоё «я уже выхожу» признано произведением магического реализма. Время и пространство рядом с этой фразой ведут себя очень творчески.', joke:true, prompt:'Ну ладно →'},
+      {q:'Какое самое приятное воспоминание обо мне у тебя осталось?', text:'Ты любила танцевать\nТебя все любили\nВолосы, заколки, туфли\nПлатье из ситца', prompt:'Дальше →'},
+      {q:'А какое самое неприятное воспоминание обо мне у тебя осталось?', text:'Курит бонд, смеется\nКурит, а я все вижу\nКак ты ловишь только взгляд\n\nЕсли не хочется — этот вопрос можно пропустить.', prompt:'Ещё →'},
+      {q:'СЛУЖБА ХОРОШЕГО НАСТРОЕНИЯ', text:'Срочная сводка: твоя улыбка замечена в районе. У прохожих подозрительно улучшилось настроение. Просьба продолжать в том же духе.', joke:true, prompt:'Принято →'},
+      {q:'Что тебе нравилось в том, какими мы были вместе?', text:'О-о, она семнадцатилетняя, летняя-летняя-летняя\nО-о, в её голове так ветрено-ветрено-ветрено\nО-о, она семнадцатилетняя, летняя-летняя-летняя\nО-о, в её голове так ветрено-ветрено-ветрено', chorus:true,prompt:'Продолжить →'},
+      {q:'Какой мой маленький странный привычный жест ты до сих пор помнишь?', text:'Пацаны глядите в оба её нету дома\nНа её руке наколка там набито чота\nУ нее не все щас дома\nДома скучно чота\nНа руках надпись размер твоего лифона',prompt:'Открыть дальше →'},
+      {q:'НАПОМИНАНИЕ ОТ РЕДАКЦИИ', text:'Сегодня можно быть не собранной, не продуктивной и вообще слегка «а зачем я зашла в эту комнату?». Это не баг. Это красивый сюжетный поворот.', joke:true, prompt:'Учту →'},
+      {q:'В какой момент мы смеялись так, что уже не могли остановиться?', text:'Она наденет колготки\nПримерит юбку\nОна собралась тусить в клубе с лучшей подругой\nУ неё много друзей и все её так любят\nПацаны вставайте в ряд',prompt:'Дальше →'},
+      {q:'НАУЧНЫЙ ФАКТ (ПОЧТИ)', text:'Твой смех — эффективнее трёх чашек кофе. Побочный эффект: хочется переспросить шутку и посмеяться ещё раз.', joke:true, prompt:'Проверено →'},
+      {q:'Есть ли что-то обо мне, что ты поняла только со временем?', text:'О-о, она семнадцатилетняя, летняя-летняя-летняя\nО-о, в её голове так ветрено-ветрено-ветрено\nО-о, она семнадцатилетняя, летняя-летняя-летняя\nО-о, в её голове так ветрено-ветрено-ветрено',chorus:true,prompt:'Ещё немного →'},
+      {q:'Если бы можно было оставить мне одну фразу на память — что бы ты сказала?', text:'О-о, она семнадцатилетняя, летняя-летняя-летняя\nО-о, в её голове так ветрено-ветрено-ветрено\nО-о, она семнадцатилетняя, летняя-летняя-летняя\nО-о, в её голове так ветрено-ветрено-ветрено',chorus:true,prompt:'Финал →'},
+      {q:'Как ты сейчас вспоминаешь нашу историю?', text:'О-о, она семнадцатилетняя, летняя-летняя-летняя\n\nМожно ответить одним словом или написать всё, что хочется. Нажми кнопку ниже — ответы придут мне в Telegram.',chorus:true,prompt:'Отправить ответы →',end:true}
+    ];
+    let index=0; const answers=Array(slides.length).fill(''); const card=document.querySelector('#card'), question=document.querySelector('#question'), lines=document.querySelector('#lines'), answer=document.querySelector('#answer'), label=document.querySelector('#label'), counter=document.querySelector('#counter'), bar=document.querySelector('#bar'), next=document.querySelector('#next'), back=document.querySelector('#back');
+    answer.addEventListener('input',()=>{answers[index]=answer.value});
+    const status=document.querySelector('#send-status');
+    function render(){const s=slides[index];card.classList.add('swap');setTimeout(()=>{question.textContent=s.q;lines.textContent=s.text;lines.classList.toggle('chorus',!!s.chorus);card.classList.toggle('joke',!!s.joke);answer.value=answers[index];answer.setAttribute('aria-label',s.q);label.textContent=s.joke?'мини-пауза · улыбнись':`трек ${String(index+1).padStart(2,'0')} · сторона а`;counter.textContent=`${String(index+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;bar.style.width=`${((index+1)/slides.length)*100}%`;next.textContent=s.prompt;next.disabled=false;status.textContent='';back.classList.toggle('hidden',index===0);card.classList.toggle('finished',!!s.end);card.classList.remove('swap')},180)}
+    async function advance(){answers[index]=answer.value;if(!slides[index].end){index++;render();return}const payload=slides.map((slide,i)=>({question:slide.q,answer:answers[i].trim()})).filter((item,i)=>!slides[i].joke&&item.answer);if(!payload.length){status.textContent='Напиши хотя бы один ответ — можно совсем коротко.';return}next.disabled=true;next.textContent='Отправляю…';status.textContent='';try{const response=await fetch('/api/answers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:payload})});const result=await response.json();if(!response.ok)throw new Error(result.error||'Не получилось отправить.');next.textContent='Отправлено ✓';status.textContent='Ответы отправлены. Спасибо 💙'}catch(error){next.disabled=false;next.textContent='Попробовать ещё раз →';status.textContent=error.message==='Failed to fetch'?'Сайт пока не подключён к Telegram. Попробуй позже.':error.message}}
+    next.addEventListener('click',advance);back.addEventListener('click',()=>{answers[index]=answer.value;if(index>0){index--;render()}});render();
+    setInterval(()=>{if(!document.hidden)fetch('/api/health',{cache:'no-store'}).catch(()=>{})},4*60*1000);
+  </script>
+</body>
+</html>
+
+{
+  "name": "capsize-memory-card",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Музыкальная открытка с отправкой ответов в Telegram",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+
+# Музыкальная открытка → Telegram
+
+Страница отправляет заполненные ответы владельцу бота только после нажатия финальной кнопки. Пустые ответы и шутливые карточки не отправляются. Токен бота хранится на сервере, не в HTML.
+
+## Публикация в интернете: GitHub + Render
+
+### 1. Создай бота
+
+1. В Telegram открой [@BotFather](https://t.me/BotFather), отправь `/newbot` и создай бота.
+2. Скопируй токен. Не отправляй его никому и не добавляй в GitHub.
+
+### 2. Загрузи файлы в GitHub
+
+1. Создай аккаунт на GitHub, если его ещё нет.
+2. Нажми **New repository**, назови его, выбери **Private** и создай пустой репозиторий.
+3. Нажми **Add file → Upload files** и загрузи из папки проекта `index.html`, `server.js`, `package.json`, `.gitignore`, `.env.example` и `README.md`.
+4. Нажми **Commit changes**. Файл `.env` не загружай: в нём будет секретный токен.
+
+### 3. Опубликуй сайт на Render
+
+1. Создай аккаунт на [Render](https://render.com/) и подключи GitHub.
+2. В Render нажми **New + → Web Service** и выбери созданный репозиторий.
+3. Укажи:
+   - **Build Command:** `npm install`
+   - **Start Command:** `npm start`
+   - **Instance Type:** `Free`
+4. В блоке **Environment Variables** добавь `BOT_TOKEN` и вставь токен от BotFather. Код привязки можно не задавать: Render создаст его сам.
+5. Нажми **Create Web Service** и дождись, пока статус станет **Live**.
+
+### 4. Привяжи Telegram-чат
+
+1. В Render открой вкладку **Logs**. Найди строку с командой `/start ...`.
+2. Открой созданного бота в Telegram и отправь ему эту команду.
+3. Бот ответит и покажет ID чата. Скопируй число.
+4. В Render открой **Environment → Add Environment Variable**. Добавь `TELEGRAM_CHAT_ID` со скопированным числом и сохрани изменения. Render перезапустит сервис.
+
+### 5. Проверь открытку
+
+Открой публичный адрес Render, который выглядит примерно так: `https://имя-сервиса.onrender.com`. Заполни пару ответов и отправь их на последней карточке. Сообщение должно прийти в Telegram.
+
+На бесплатном Render сервис засыпает после 15 минут без обращений и может запускаться около минуты при следующем визите. Пока открытка открыта и видна, страница периодически отправляет короткий запрос, чтобы сервис не уснул.
+
+## Локальный запуск
+
+Нужен Node.js 20 или новее. Скопируй `.env.example` в `.env`, вставь `BOT_TOKEN`, затем запусти `npm start`. Сервер покажет команду для подключения бота. После его ответа добавь полученный ID как `TELEGRAM_CHAT_ID` в `.env` и перезапусти сервер. Открой `http://localhost:3000`.
+
+Не публикуй `.env` или `.telegram-owner.json`. Если токен случайно оказался публичным, отзови его через BotFather и выпусти новый. Одновременно должен работать только один экземпляр сервера с этим ботом.
+
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+
+const ROOT = __dirname;
+const OWNER_FILE = path.join(ROOT, '.telegram-owner.json');
+
+function loadDotEnv() {
+  const file = path.join(ROOT, '.env');
+  if (!fs.existsSync(file)) return;
+  for (const raw of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const splitAt = line.indexOf('=');
+    if (splitAt < 1) continue;
+    const key = line.slice(0, splitAt).trim();
+    let value = line.slice(splitAt + 1).trim();
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) value = value.slice(1, -1);
+    if (!process.env[key]) process.env[key] = value;
+  }
+}
+loadDotEnv();
+
+const BOT_TOKEN = process.env.BOT_TOKEN;
+const SETUP_CODE = process.env.BOT_SETUP_CODE || crypto.randomBytes(8).toString('hex');
+const PORT = Number(process.env.PORT || 3000);
+let ownerChatId = process.env.TELEGRAM_CHAT_ID || null;
+try {
+  if (fs.existsSync(OWNER_FILE)) ownerChatId = String(JSON.parse(fs.readFileSync(OWNER_FILE, 'utf8')).chatId || '') || null;
+} catch { console.warn('Не удалось прочитать .telegram-owner.json; бота нужно привязать заново.'); }
+
+const sendJson = (res, status, value) => {
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.end(JSON.stringify(value));
+};
+const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+async function telegram(method, payload, timeout = 15000) {
+  const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/${method}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload), signal: AbortSignal.timeout(timeout)
+  });
+  const result = await response.json();
+  if (!response.ok || !result.ok) throw new Error(result.description || `Telegram API ${response.status}`);
+  return result.result;
+}
+
+async function reply(chatId, text) {
+  try { await telegram('sendMessage', { chat_id: chatId, text }); }
+  catch (error) { console.error('Ошибка ответа Telegram-бота:', error.message); }
+}
+
+async function pollBot() {
+  if (!BOT_TOKEN) return;
+  let offset = 0;
+  let lastErrorAt = 0;
+  console.log('Telegram polling запущен.');
+  while (true) {
+    try {
+      const updates = await telegram('getUpdates', { offset, timeout: 50, allowed_updates: ['message'] }, 60000);
+      for (const update of updates) {
+        offset = update.update_id + 1;
+        const message = update.message;
+        if (!message?.text || message.chat?.type !== 'private') continue;
+        const chatId = String(message.chat.id);
+        const command = message.text.trim();
+
+        if (!ownerChatId && command === `/start ${SETUP_CODE}`) {
+          ownerChatId = chatId;
+          fs.writeFileSync(OWNER_FILE, JSON.stringify({ chatId: ownerChatId }, null, 2), { mode: 0o600 });
+          await reply(chatId, `Готово! Бот подключён. ID этого чата: ${chatId}. Сохрани этот ID в переменную TELEGRAM_CHAT_ID на хостинге, чтобы привязка пережила перезапуск.`);
+        } else if (ownerChatId && chatId === ownerChatId && command.startsWith('/start')) {
+          await reply(chatId, 'Бот подключён — сюда придут ответы из открытки.');
+        } else if (!ownerChatId && command.startsWith('/start')) {
+          await reply(chatId, 'Чат не подключён. Возьми личный код привязки в консоли сервера и отправь /start вместе с этим кодом.');
+        }
+      }
+    } catch (error) {
+      if (Date.now() - lastErrorAt > 15000) {
+        console.error('Не удалось получить обновления Telegram:', error.message);
+        lastErrorAt = Date.now();
+      }
+      await wait(4000);
+    }
+  }
+}
+
+async function readJson(req, maxBytes = 30000) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > maxBytes) throw new Error('Слишком большой запрос.');
+    chunks.push(chunk);
+  }
+  return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+}
+
+function chunksOf(text, max = 3800) {
+  const out = [];
+  let current = '';
+  for (const line of text.split('\n')) {
+    if (line.length > max) {
+      if (current) out.push(current), current = '';
+      const chars = Array.from(line);
+      for (let i = 0; i < chars.length; i += max) out.push(chars.slice(i, i + max).join(''));
+      continue;
+    }
+    if (current && current.length + line.length + 1 > max) out.push(current), current = line;
+    else current += (current ? '\n' : '') + line;
+  }
+  if (current) out.push(current);
+  return out;
+}
+
+const recentPosts = new Map();
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://localhost');
+  if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+    fs.createReadStream(path.join(ROOT, 'index.html')).pipe(res);
+    return;
+  }
+  if (req.method === 'GET' && url.pathname === '/api/health') {
+    sendJson(res, 200, { ok: true, telegramReady: Boolean(BOT_TOKEN && ownerChatId) });
+    return;
+  }
+  if (req.method !== 'POST' || url.pathname !== '/api/answers') {
+    sendJson(res, 404, { error: 'Страница не найдена.' });
+    return;
+  }
+  const origin = req.headers.origin;
+  const expectedOrigin = process.env.PUBLIC_ORIGIN;
+  if (!origin || (expectedOrigin ? origin !== expectedOrigin : new URL(origin).host.toLowerCase() !== String(req.headers.host || '').toLowerCase())) {
+    sendJson(res, 403, { error: 'Запрос отклонён.' });
+    return;
+  }
+  if (!BOT_TOKEN || !ownerChatId) {
+    sendJson(res, 503, { error: 'Бот ещё не подключён. Попробуйте позже.' });
+    return;
+  }
+  const ip = req.socket.remoteAddress || 'unknown';
+  if (Date.now() - (recentPosts.get(ip) || 0) < 20000) {
+    sendJson(res, 429, { error: 'Подожди немного перед повторной отправкой.' });
+    return;
+  }
+  try {
+    const body = await readJson(req);
+    if (!Array.isArray(body.answers) || body.answers.length < 1 || body.answers.length > 20) {
+      sendJson(res, 400, { error: 'Нет ответов для отправки.' });
+      return;
+    }
+    const answers = body.answers.filter(item => item && typeof item.question === 'string' && typeof item.answer === 'string' && item.answer.trim())
+      .map(item => ({ question: item.question.slice(0, 180), answer: item.answer.trim().slice(0, 2000) }));
+    if (!answers.length) {
+      sendJson(res, 400, { error: 'Нет ответов для отправки.' });
+      return;
+    }
+    const message = ['Ответы из открытки 🎧', ...answers.map((item, i) => `${i + 1}. ${item.question}\n${item.answer}`)].join('\n\n');
+    for (const part of chunksOf(message)) await telegram('sendMessage', { chat_id: ownerChatId, text: part });
+    recentPosts.set(ip, Date.now());
+    sendJson(res, 200, { ok: true });
+  } catch (error) {
+    const status = error instanceof SyntaxError ? 400 : 502;
+    sendJson(res, status, { error: status === 400 ? 'Не удалось прочитать ответы.' : 'Telegram пока не принял сообщение. Попробуй ещё раз.' });
+  }
+});
+
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`Открытка запущена: http://localhost:${PORT}`);
+  if (!BOT_TOKEN) console.warn('Добавь BOT_TOKEN в .env, чтобы включить отправку в Telegram.');
+  else if (!ownerChatId) console.log(`Открой своего бота и отправь ему: /start ${SETUP_CODE}`);
+  else console.log('Чат Telegram подключён.');
+});
+pollBot();
